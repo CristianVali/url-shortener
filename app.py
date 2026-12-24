@@ -1,4 +1,5 @@
 import sqlite3
+import os
 
 from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
@@ -6,7 +7,8 @@ from fastapi.responses import RedirectResponse
 app = FastAPI()
 
 def db():
-    conn = sqlite3.connect("links.db")
+    os.makedirs("data", exist_ok=True)
+    conn = sqlite3.connect("data/links.db")
     conn.execute("CREATE TABLE IF NOT EXISTS links (id INTEGER PRIMARY KEY, url TEXT)")
     return conn
 
